@@ -877,7 +877,7 @@
   }
   @keyframes modalIn { from { opacity:0; transform: scale(0.95) translateY(10px); } to { opacity:1; transform: none; } }
   .modal-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
-  .modal-field { margin-bottom: 14px; }
+  .modal-field { margin-bottom: 14px; min-width: 0; }
   .modal-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; display: block; }
   .modal-input {
     width: 100%; background: var(--bg); border: 1px solid var(--border);
@@ -2038,6 +2038,8 @@
   html.light .grupo-tab:hover { border-color: var(--accent); background: rgba(37,99,235,0.06); }
   html.light .grupo-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
   html.light .grupo-tab-add { border-color: var(--border); color: var(--text3); background: transparent; }
+  html.light .grupo-tab-del { background: rgba(0,0,0,0.15); color: var(--text2); }
+  html.light .grupo-tab-del:hover { background: rgba(220,38,38,0.85); color: #fff; }
   html.light .tab-progress-wrap { background: var(--border); }
   html.light .grupo-tab.active .tab-progress-wrap { background: rgba(255,255,255,0.25); }
 
@@ -3122,7 +3124,7 @@ let data = {};
 NIVELES.forEach(nivel => {
   data[nivel] = {};
   GRUPOS_POR_NIVEL[nivel].forEach(grupo => {
-    data[nivel][grupo] = generateSampleData(nivel, grupo);
+    data[nivel][grupo] = []; // Sin datos de ejemplo: cada grupo empieza vacío
   });
 });
 
